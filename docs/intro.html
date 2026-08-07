@@ -330,68 +330,108 @@ En la grafico se puede observar que la mayor concentración de viviendas obscila
 <span id="cb20-2"><a href="intro.html#cb20-2" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>households))<span class="sc">+</span></span>
 <span id="cb20-3"><a href="intro.html#cb20-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
 <span id="cb20-4"><a href="intro.html#cb20-4" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-5"><a href="intro.html#cb20-5" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-6"><a href="intro.html#cb20-6" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-7"><a href="intro.html#cb20-7" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p1</span>
-<span id="cb20-8"><a href="intro.html#cb20-8" tabindex="-1"></a></span>
-<span id="cb20-9"><a href="intro.html#cb20-9" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-10"><a href="intro.html#cb20-10" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> housing_median_age))<span class="sc">+</span></span>
-<span id="cb20-11"><a href="intro.html#cb20-11" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span id="cb20-12"><a href="intro.html#cb20-12" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-13"><a href="intro.html#cb20-13" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-14"><a href="intro.html#cb20-14" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-15"><a href="intro.html#cb20-15" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p2</span>
-<span id="cb20-16"><a href="intro.html#cb20-16" tabindex="-1"></a></span>
-<span id="cb20-17"><a href="intro.html#cb20-17" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-18"><a href="intro.html#cb20-18" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>latitude))<span class="sc">+</span></span>
-<span id="cb20-19"><a href="intro.html#cb20-19" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
-<span id="cb20-20"><a href="intro.html#cb20-20" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-21"><a href="intro.html#cb20-21" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-22"><a href="intro.html#cb20-22" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-23"><a href="intro.html#cb20-23" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p3</span>
-<span id="cb20-24"><a href="intro.html#cb20-24" tabindex="-1"></a></span>
-<span id="cb20-25"><a href="intro.html#cb20-25" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-26"><a href="intro.html#cb20-26" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>longitude))<span class="sc">+</span></span>
-<span id="cb20-27"><a href="intro.html#cb20-27" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
-<span id="cb20-28"><a href="intro.html#cb20-28" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-29"><a href="intro.html#cb20-29" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-30"><a href="intro.html#cb20-30" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-31"><a href="intro.html#cb20-31" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p4</span>
-<span id="cb20-32"><a href="intro.html#cb20-32" tabindex="-1"></a></span>
-<span id="cb20-33"><a href="intro.html#cb20-33" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-34"><a href="intro.html#cb20-34" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>median_income))<span class="sc">+</span></span>
-<span id="cb20-35"><a href="intro.html#cb20-35" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
-<span id="cb20-36"><a href="intro.html#cb20-36" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-37"><a href="intro.html#cb20-37" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-38"><a href="intro.html#cb20-38" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-39"><a href="intro.html#cb20-39" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p5</span>
-<span id="cb20-40"><a href="intro.html#cb20-40" tabindex="-1"></a></span>
-<span id="cb20-41"><a href="intro.html#cb20-41" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-42"><a href="intro.html#cb20-42" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> population))<span class="sc">+</span></span>
-<span id="cb20-43"><a href="intro.html#cb20-43" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span id="cb20-44"><a href="intro.html#cb20-44" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-45"><a href="intro.html#cb20-45" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-46"><a href="intro.html#cb20-46" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-47"><a href="intro.html#cb20-47" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p6</span>
-<span id="cb20-48"><a href="intro.html#cb20-48" tabindex="-1"></a></span>
-<span id="cb20-49"><a href="intro.html#cb20-49" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-50"><a href="intro.html#cb20-50" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_bedrooms))<span class="sc">+</span></span>
-<span id="cb20-51"><a href="intro.html#cb20-51" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
-<span id="cb20-52"><a href="intro.html#cb20-52" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-53"><a href="intro.html#cb20-53" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-54"><a href="intro.html#cb20-54" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-55"><a href="intro.html#cb20-55" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p7</span>
-<span id="cb20-56"><a href="intro.html#cb20-56" tabindex="-1"></a></span>
-<span id="cb20-57"><a href="intro.html#cb20-57" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
-<span id="cb20-58"><a href="intro.html#cb20-58" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_rooms))<span class="sc">+</span></span>
-<span id="cb20-59"><a href="intro.html#cb20-59" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
-<span id="cb20-60"><a href="intro.html#cb20-60" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-61"><a href="intro.html#cb20-61" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
-<span id="cb20-62"><a href="intro.html#cb20-62" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
-<span id="cb20-63"><a href="intro.html#cb20-63" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p8</span>
-<span id="cb20-64"><a href="intro.html#cb20-64" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="intro.html#cb20-5" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-6"><a href="intro.html#cb20-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Número de hogares&quot;</span>,</span>
+<span id="cb20-7"><a href="intro.html#cb20-7" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-8"><a href="intro.html#cb20-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Hogares&quot;</span></span>
+<span id="cb20-9"><a href="intro.html#cb20-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-10"><a href="intro.html#cb20-10" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-11"><a href="intro.html#cb20-11" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-12"><a href="intro.html#cb20-12" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p1</span>
+<span id="cb20-13"><a href="intro.html#cb20-13" tabindex="-1"></a></span>
+<span id="cb20-14"><a href="intro.html#cb20-14" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-15"><a href="intro.html#cb20-15" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> housing_median_age))<span class="sc">+</span></span>
+<span id="cb20-16"><a href="intro.html#cb20-16" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb20-17"><a href="intro.html#cb20-17" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-18"><a href="intro.html#cb20-18" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-19"><a href="intro.html#cb20-19" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Edad promedio&quot;</span>,</span>
+<span id="cb20-20"><a href="intro.html#cb20-20" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-21"><a href="intro.html#cb20-21" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Años&quot;</span></span>
+<span id="cb20-22"><a href="intro.html#cb20-22" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-23"><a href="intro.html#cb20-23" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-24"><a href="intro.html#cb20-24" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-25"><a href="intro.html#cb20-25" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p2</span>
+<span id="cb20-26"><a href="intro.html#cb20-26" tabindex="-1"></a></span>
+<span id="cb20-27"><a href="intro.html#cb20-27" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-28"><a href="intro.html#cb20-28" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>latitude))<span class="sc">+</span></span>
+<span id="cb20-29"><a href="intro.html#cb20-29" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb20-30"><a href="intro.html#cb20-30" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-31"><a href="intro.html#cb20-31" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-32"><a href="intro.html#cb20-32" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Latitud&quot;</span>,</span>
+<span id="cb20-33"><a href="intro.html#cb20-33" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-34"><a href="intro.html#cb20-34" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Grados&quot;</span></span>
+<span id="cb20-35"><a href="intro.html#cb20-35" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-36"><a href="intro.html#cb20-36" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-37"><a href="intro.html#cb20-37" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-38"><a href="intro.html#cb20-38" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p3</span>
+<span id="cb20-39"><a href="intro.html#cb20-39" tabindex="-1"></a></span>
+<span id="cb20-40"><a href="intro.html#cb20-40" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-41"><a href="intro.html#cb20-41" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>longitude))<span class="sc">+</span></span>
+<span id="cb20-42"><a href="intro.html#cb20-42" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-43"><a href="intro.html#cb20-43" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-44"><a href="intro.html#cb20-44" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-45"><a href="intro.html#cb20-45" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Longitud&quot;</span>,</span>
+<span id="cb20-46"><a href="intro.html#cb20-46" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-47"><a href="intro.html#cb20-47" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Grados&quot;</span></span>
+<span id="cb20-48"><a href="intro.html#cb20-48" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-49"><a href="intro.html#cb20-49" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-50"><a href="intro.html#cb20-50" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-51"><a href="intro.html#cb20-51" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p4</span>
+<span id="cb20-52"><a href="intro.html#cb20-52" tabindex="-1"></a></span>
+<span id="cb20-53"><a href="intro.html#cb20-53" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-54"><a href="intro.html#cb20-54" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>median_income))<span class="sc">+</span></span>
+<span id="cb20-55"><a href="intro.html#cb20-55" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-56"><a href="intro.html#cb20-56" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-57"><a href="intro.html#cb20-57" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-58"><a href="intro.html#cb20-58" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Ingreso promedio&quot;</span>,</span>
+<span id="cb20-59"><a href="intro.html#cb20-59" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-60"><a href="intro.html#cb20-60" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;ngreso (decenas de miles de USD)&quot;</span></span>
+<span id="cb20-61"><a href="intro.html#cb20-61" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-62"><a href="intro.html#cb20-62" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-63"><a href="intro.html#cb20-63" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-64"><a href="intro.html#cb20-64" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p5</span>
 <span id="cb20-65"><a href="intro.html#cb20-65" tabindex="-1"></a></span>
-<span id="cb20-66"><a href="intro.html#cb20-66" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4 <span class="sc">+</span> p5<span class="sc">+</span>p6<span class="sc">+</span>p7<span class="sc">+</span>p8</span></code></pre></div>
+<span id="cb20-66"><a href="intro.html#cb20-66" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-67"><a href="intro.html#cb20-67" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> population))<span class="sc">+</span></span>
+<span id="cb20-68"><a href="intro.html#cb20-68" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb20-69"><a href="intro.html#cb20-69" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-70"><a href="intro.html#cb20-70" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-71"><a href="intro.html#cb20-71" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Población&quot;</span>,</span>
+<span id="cb20-72"><a href="intro.html#cb20-72" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-73"><a href="intro.html#cb20-73" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Habitantes&quot;</span></span>
+<span id="cb20-74"><a href="intro.html#cb20-74" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-75"><a href="intro.html#cb20-75" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-76"><a href="intro.html#cb20-76" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-77"><a href="intro.html#cb20-77" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p6</span>
+<span id="cb20-78"><a href="intro.html#cb20-78" tabindex="-1"></a></span>
+<span id="cb20-79"><a href="intro.html#cb20-79" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-80"><a href="intro.html#cb20-80" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_bedrooms))<span class="sc">+</span></span>
+<span id="cb20-81"><a href="intro.html#cb20-81" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb20-82"><a href="intro.html#cb20-82" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-83"><a href="intro.html#cb20-83" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-84"><a href="intro.html#cb20-84" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Total de dormitorios&quot;</span>,</span>
+<span id="cb20-85"><a href="intro.html#cb20-85" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-86"><a href="intro.html#cb20-86" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Dormitorios&quot;</span></span>
+<span id="cb20-87"><a href="intro.html#cb20-87" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-88"><a href="intro.html#cb20-88" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-89"><a href="intro.html#cb20-89" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-90"><a href="intro.html#cb20-90" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p7</span>
+<span id="cb20-91"><a href="intro.html#cb20-91" tabindex="-1"></a></span>
+<span id="cb20-92"><a href="intro.html#cb20-92" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-93"><a href="intro.html#cb20-93" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_rooms))<span class="sc">+</span></span>
+<span id="cb20-94"><a href="intro.html#cb20-94" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-95"><a href="intro.html#cb20-95" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-96"><a href="intro.html#cb20-96" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-97"><a href="intro.html#cb20-97" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Total de habitaciones&quot;</span>,</span>
+<span id="cb20-98"><a href="intro.html#cb20-98" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb20-99"><a href="intro.html#cb20-99" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Habitaciones&quot;</span></span>
+<span id="cb20-100"><a href="intro.html#cb20-100" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-101"><a href="intro.html#cb20-101" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-102"><a href="intro.html#cb20-102" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-103"><a href="intro.html#cb20-103" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p8</span>
+<span id="cb20-104"><a href="intro.html#cb20-104" tabindex="-1"></a></span>
+<span id="cb20-105"><a href="intro.html#cb20-105" tabindex="-1"></a></span>
+<span id="cb20-106"><a href="intro.html#cb20-106" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4 <span class="sc">+</span> p5<span class="sc">+</span>p6<span class="sc">+</span>p7<span class="sc">+</span>p8</span></code></pre></div>
 <p><img src="bookdown-demo_files/figure-html/grafindep-1.png" alt="" width="672" /></p>
 <p>Ahora veamos la variable ocean_proximity</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="intro.html#cb21-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>

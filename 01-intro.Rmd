@@ -142,6 +142,11 @@ df %>%
     ggplot(aes(y= "", x=households))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
+  labs(
+    title = "Número de hogares",
+    y = "",
+    x = "Hogares"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p1
@@ -150,6 +155,11 @@ df %>%
     ggplot(aes(y= "", x= housing_median_age))+
   geom_boxplot(fill = "#565294",color = "blue",
                outlier.color = 'black')+
+  labs(
+    title = "Edad promedio",
+    y = "",
+    x = "Años"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p2
@@ -158,6 +168,11 @@ df %>%
     ggplot(aes(y= "", x=latitude))+
   geom_boxplot(fill = "#cab43a",color = "orange",
                outlier.color = 'black')+
+  labs(
+    title = "Latitud",
+    y = "",
+    x = "Grados"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p3
@@ -166,6 +181,11 @@ df %>%
     ggplot(aes(y= "", x=longitude))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
+  labs(
+    title = "Longitud",
+    y = "",
+    x = "Grados"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p4
@@ -174,6 +194,11 @@ df %>%
   ggplot(aes(y= "", x=median_income))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
+  labs(
+    title = "Ingreso promedio",
+    y = "",
+    x = "ngreso (decenas de miles de USD)"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p5
@@ -182,6 +207,11 @@ df %>%
     ggplot(aes(y= "", x= population))+
   geom_boxplot(fill = "#565294",color = "blue",
                outlier.color = 'black')+
+  labs(
+    title = "Población",
+    y = "",
+    x = "Habitantes"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p6
@@ -190,6 +220,11 @@ df %>%
     ggplot(aes(y= "", x=total_bedrooms))+
   geom_boxplot(fill = "#cab43a",color = "orange",
                outlier.color = 'black')+
+  labs(
+    title = "Total de dormitorios",
+    y = "",
+    x = "Dormitorios"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p7
@@ -198,6 +233,11 @@ df %>%
     ggplot(aes(y= "", x=total_rooms))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
+  labs(
+    title = "Total de habitaciones",
+    y = "",
+    x = "Habitaciones"
+  ) +
   stat_summary(fun= mean, geom='point', shape=20,
                size=3, color='beige')+
   theme_bw() -> p8
