@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Capitulo 2 Introduction | Metodos Estadisticos</title>
+  <title>Capitulo 2 EDA | Metodos Estadisticos</title>
   <meta name="description" content="En este libro se va a aplicar todo lo aprendido en la clase de metodos estadisticos" />
   <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Capitulo 2 Introduction | Metodos Estadisticos" />
+  <meta property="og:title" content="Capitulo 2 EDA | Metodos Estadisticos" />
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="En este libro se va a aplicar todo lo aprendido en la clase de metodos estadisticos" />
   <meta name="github-repo" content="rstudio/bookdown-demo" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Capitulo 2 Introduction | Metodos Estadisticos" />
+  <meta name="twitter:title" content="Capitulo 2 EDA | Metodos Estadisticos" />
   
   <meta name="twitter:description" content="En este libro se va a aplicar todo lo aprendido en la clase de metodos estadisticos" />
   
@@ -23,7 +23,7 @@
 <meta name="author" content="Jesus Esguerra, Santiago Gomez" />
 
 
-<meta name="date" content="2026-07-29" />
+<meta name="date" content="2026-08-07" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -124,28 +124,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
-<style type="text/css">
-/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}
-</style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
 </head>
@@ -164,7 +142,13 @@ div.csl-indent {
 
 <li class="divider"></li>
 <li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Introduccion</a></li>
-<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> Introduction</a></li>
+<li class="chapter" data-level="2" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>2</b> EDA</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="intro.html"><a href="intro.html#analisis-exploratorio-de-median_house_valuetarget"><i class="fa fa-check"></i><b>2.1</b> Analisis exploratorio de median_house_value(Target)</a></li>
+<li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#analisis-de-las-variables-independientes-caracter%C3%ADsticas"><i class="fa fa-check"></i><b>2.2</b> Analisis de las variables independientes (características)</a></li>
+<li class="chapter" data-level="2.3" data-path="intro.html"><a href="intro.html#analisis-exploratorio-bivariado"><i class="fa fa-check"></i><b>2.3</b> Analisis exploratorio bivariado</a></li>
+<li class="chapter" data-level="2.4" data-path="intro.html"><a href="intro.html#paquete-ggally"><i class="fa fa-check"></i><b>2.4</b> Paquete GGally</a></li>
+</ul></li>
 <li class="chapter" data-level="3" data-path="literature.html"><a href="literature.html"><i class="fa fa-check"></i><b>3</b> Literature</a></li>
 <li class="chapter" data-level="4" data-path="methods.html"><a href="methods.html"><i class="fa fa-check"></i><b>4</b> Methods</a>
 <ul>
@@ -198,186 +182,388 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 <div id="intro" class="section level1 hasAnchor" number="2">
-<h1><span class="header-section-number">Capitulo 2</span> Introduction<a href="intro.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>You can label chapter and section titles using <code>{#label}</code> after them, e.g., we can reference Chapter <a href="intro.html#intro">2</a>. If you do not manually label them, there will be automatic labels anyway, e.g., Chapter <a href="methods.html#methods">4</a>.</p>
-<p>Figures and tables with captions will be placed in <code>figure</code> and <code>table</code> environments, respectively.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="intro.html#cb2-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, .<span class="dv">1</span>, .<span class="dv">1</span>))</span>
-<span id="cb2-2"><a href="intro.html#cb2-2" tabindex="-1"></a><span class="fu">plot</span>(pressure, <span class="at">type =</span> <span class="st">&#39;b&#39;</span>, <span class="at">pch =</span> <span class="dv">19</span>)</span></code></pre></div>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:nice-fig"></span>
-<img src="bookdown-demo_files/figure-html/nice-fig-1.png" alt="Here is a nice figure!" width="80%" />
-<p class="caption">
-Figure 2.1: Here is a nice figure!
-</p>
+<h1><span class="header-section-number">Capitulo 2</span> EDA<a href="intro.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="intro.html#cb1-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="intro.html#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dtplyr)</span>
+<span id="cb1-3"><a href="intro.html#cb1-3" tabindex="-1"></a><span class="fu">library</span>(Amelia)</span>
+<span id="cb1-4"><a href="intro.html#cb1-4" tabindex="-1"></a><span class="fu">library</span>(moments)</span>
+<span id="cb1-5"><a href="intro.html#cb1-5" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb1-6"><a href="intro.html#cb1-6" tabindex="-1"></a><span class="fu">library</span>(GGally)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="intro.html#cb2-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;C:/Users/santi/Downloads/bookdown-demo-main/bookdown-demo-main/data/housing.csv&quot;</span>)</span></code></pre></div>
+<p>Muestrame las 5 primeras filas</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="intro.html#cb3-1" tabindex="-1"></a><span class="fu">head</span>(data, <span class="at">n=</span><span class="dv">5</span>)</span></code></pre></div>
+<pre><code>##   longitude latitude housing_median_age total_rooms total_bedrooms population
+## 1   -122.23    37.88                 41         880            129        322
+## 2   -122.22    37.86                 21        7099           1106       2401
+## 3   -122.24    37.85                 52        1467            190        496
+## 4   -122.25    37.85                 52        1274            235        558
+## 5   -122.25    37.85                 52        1627            280        565
+##   households median_income median_house_value ocean_proximity
+## 1        126        8.3252             452600        NEAR BAY
+## 2       1138        8.3014             358500        NEAR BAY
+## 3        177        7.2574             352100        NEAR BAY
+## 4        219        5.6431             341300        NEAR BAY
+## 5        259        3.8462             342200        NEAR BAY</code></pre>
+<p>La estructura de los datos</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="intro.html#cb5-1" tabindex="-1"></a><span class="fu">str</span>(data)</span></code></pre></div>
+<pre><code>## &#39;data.frame&#39;:    20640 obs. of  10 variables:
+##  $ longitude         : num  -122 -122 -122 -122 -122 ...
+##  $ latitude          : num  37.9 37.9 37.9 37.9 37.9 ...
+##  $ housing_median_age: num  41 21 52 52 52 52 52 52 42 52 ...
+##  $ total_rooms       : num  880 7099 1467 1274 1627 ...
+##  $ total_bedrooms    : num  129 1106 190 235 280 ...
+##  $ population        : num  322 2401 496 558 565 ...
+##  $ households        : num  126 1138 177 219 259 ...
+##  $ median_income     : num  8.33 8.3 7.26 5.64 3.85 ...
+##  $ median_house_value: num  452600 358500 352100 341300 342200 ...
+##  $ ocean_proximity   : chr  &quot;NEAR BAY&quot; &quot;NEAR BAY&quot; &quot;NEAR BAY&quot; &quot;NEAR BAY&quot; ...</code></pre>
+<p>Veamos si hay datos faltantes</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="intro.html#cb7-1" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="intro.html#cb7-2" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.)),<span class="at">.names =</span> <span class="st">&quot;NA_{.col}&quot;</span>))</span></code></pre></div>
+<pre><code>##   NA_longitude NA_latitude NA_housing_median_age NA_total_rooms
+## 1            0           0                     0              0
+##   NA_total_bedrooms NA_population NA_households NA_median_income
+## 1               207             0             0                0
+##   NA_median_house_value NA_ocean_proximity
+## 1                     0                  0</code></pre>
+<p>Otra forma de detectar valores faltantes</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="intro.html#cb9-1" tabindex="-1"></a><span class="fu">missmap</span>(data)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/otraforma-1.png" alt="" width="672" /></p>
+<p>Ahora, hagamos imputación de datos faltantes</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="intro.html#cb10-1" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="intro.html#cb10-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">ifelse</span>(<span class="fu">is.na</span>(.), <span class="fu">mean</span>(.,<span class="at">na.rm=</span><span class="cn">TRUE</span>),.))) <span class="ot">-&gt;</span> df</span></code></pre></div>
+<p>Verifiquemos si tiene datos faltantes</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="intro.html#cb11-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="intro.html#cb11-2" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.)),<span class="at">.names =</span> <span class="st">&quot;NA_{.col}&quot;</span>))</span></code></pre></div>
+<pre><code>##   NA_longitude NA_latitude NA_housing_median_age NA_total_rooms
+## 1            0           0                     0              0
+##   NA_total_bedrooms NA_population NA_households NA_median_income
+## 1                 0             0             0                0
+##   NA_median_house_value NA_ocean_proximity
+## 1                     0                  0</code></pre>
+<p>Vamos a convertir la variable ‘ocean proximity’ en un factor</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="intro.html#cb13-1" tabindex="-1"></a>df<span class="sc">$</span>ocean_proximity <span class="ot">&lt;-</span> <span class="fu">factor</span>(df<span class="sc">$</span>ocean_proximity)</span></code></pre></div>
+<div id="analisis-exploratorio-de-median_house_valuetarget" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> Analisis exploratorio de median_house_value(Target)<a href="intro.html#analisis-exploratorio-de-median_house_valuetarget" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Realicemos el resumen estadisticos de la variable</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="intro.html#cb14-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(median_house_value),</span>
+<span id="cb14-2"><a href="intro.html#cb14-2" tabindex="-1"></a>                 <span class="at">media=</span> <span class="fu">mean</span>(median_house_value),</span>
+<span id="cb14-3"><a href="intro.html#cb14-3" tabindex="-1"></a>                 <span class="at">sd =</span> <span class="fu">sd</span>(median_house_value),</span>
+<span id="cb14-4"><a href="intro.html#cb14-4" tabindex="-1"></a>                 <span class="at">mediana =</span> <span class="fu">median</span>(median_house_value),</span>
+<span id="cb14-5"><a href="intro.html#cb14-5" tabindex="-1"></a>                 <span class="at">RIC =</span> <span class="fu">IQR</span>(median_house_value),</span>
+<span id="cb14-6"><a href="intro.html#cb14-6" tabindex="-1"></a>                 <span class="at">Q1 =</span> <span class="fu">quantile</span>(median_house_value, <span class="fl">0.25</span>),</span>
+<span id="cb14-7"><a href="intro.html#cb14-7" tabindex="-1"></a>                 <span class="at">Q3 =</span> <span class="fu">quantile</span>(median_house_value, <span class="fl">0.75</span>),</span>
+<span id="cb14-8"><a href="intro.html#cb14-8" tabindex="-1"></a>                 <span class="at">minimo =</span> <span class="fu">min</span>(median_house_value),</span>
+<span id="cb14-9"><a href="intro.html#cb14-9" tabindex="-1"></a>                 <span class="at">maximo =</span> <span class="fu">max</span>(median_house_value),</span>
+<span id="cb14-10"><a href="intro.html#cb14-10" tabindex="-1"></a>                 <span class="at">asimetria =</span> <span class="fu">skewness</span>(median_house_value),</span>
+<span id="cb14-11"><a href="intro.html#cb14-11" tabindex="-1"></a>                 <span class="at">curtosis =</span> <span class="fu">kurtosis</span>(median_house_value))</span></code></pre></div>
+<pre><code>##       n    media       sd mediana    RIC     Q1     Q3 minimo maximo asimetria
+## 1 20640 206855.8 115395.6  179700 145125 119600 264725  14999 500001 0.9776922
+##   curtosis
+## 1   3.3275</code></pre>
+<p>De un total de 20640 casas donde cada casa tiene en promedio un valor de 206855 dolares (Con una desviación de 115395). Además el 50% de las casas tienen un valor menor o igual a 179700, el 25% con un precio menor o igual a 119600 dolares y el 75% con un valor menor o igual de 264725 dolares con un RIC igual a 145125. El menor valor de las casas es de aproximadamente 15000 dolares y la de mayor valor cuesta 500000 dolares. A parte el valor de asimetria positivo muestra un sesgo a la derecha y con un valor curtosis aproximado de 3,3 de muestra una distribución levemente leptrocúrtica.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="intro.html#cb16-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="intro.html#cb16-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> median_house_value)) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="intro.html#cb16-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y=</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb16-4"><a href="intro.html#cb16-4" tabindex="-1"></a>                 <span class="at">binwidth =</span> <span class="dv">25000</span>,</span>
+<span id="cb16-5"><a href="intro.html#cb16-5" tabindex="-1"></a>                 <span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,</span>
+<span id="cb16-6"><a href="intro.html#cb16-6" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb16-7"><a href="intro.html#cb16-7" tabindex="-1"></a>                 <span class="at">alpha =</span> <span class="fl">0.6</span>)<span class="sc">+</span></span>
+<span id="cb16-8"><a href="intro.html#cb16-8" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color=</span><span class="st">&quot;brown&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>)<span class="sc">+</span></span>
+<span id="cb16-9"><a href="intro.html#cb16-9" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span> <span class="st">&#39;Distribucción del valor medio de las viviendas&#39;</span>,</span>
+<span id="cb16-10"><a href="intro.html#cb16-10" tabindex="-1"></a>       <span class="at">x=</span><span class="st">&#39;valor medio de la casa(USD)&#39;</span>,</span>
+<span id="cb16-11"><a href="intro.html#cb16-11" tabindex="-1"></a>       <span class="at">y =</span><span class="st">&#39;densidad&#39;</span>)<span class="sc">+</span></span>
+<span id="cb16-12"><a href="intro.html#cb16-12" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/histhousevalue-1.png" alt="" width="672" />
+En la grafico se puede observar que la mayor concentración de viviendas obscilan en un valor promedio de 100000 y 2200000 (USD) donde el pico principal esta entre 160000 y 180000 (USD). A medida que aumenta el precio por encima de 250 000 USD, hay cada vez menos viviendas. Por ultimo, La distribución tiene una cola larga hacia la derecha (asimetría positiva), porque existen algunas viviendas con precios muy altos.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="intro.html#cb17-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="intro.html#cb17-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>median_house_value))<span class="sc">+</span></span>
+<span id="cb17-3"><a href="intro.html#cb17-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb17-4"><a href="intro.html#cb17-4" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb17-5"><a href="intro.html#cb17-5" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb17-6"><a href="intro.html#cb17-6" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/boxplotvaluehouse-1.png" alt="" width="672" /></p>
 </div>
-<p>Reference a figure by its code chunk label with the <code>fig:</code> prefix, e.g., see Figure <a href="intro.html#fig:nice-fig">2.1</a>. Similarly, you can reference tables generated from <code>knitr::kable()</code>, e.g., see Table <a href="intro.html#tab:nice-tab">2.1</a>.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="intro.html#cb3-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb3-2"><a href="intro.html#cb3-2" tabindex="-1"></a>  <span class="fu">head</span>(iris, <span class="dv">20</span>), <span class="at">caption =</span> <span class="st">&#39;Here is a nice table!&#39;</span>,</span>
-<span id="cb3-3"><a href="intro.html#cb3-3" tabindex="-1"></a>  <span class="at">booktabs =</span> <span class="cn">TRUE</span></span>
-<span id="cb3-4"><a href="intro.html#cb3-4" tabindex="-1"></a>)</span></code></pre></div>
-<table>
-<caption><span id="tab:nice-tab">Table 2.1: </span>Here is a nice table!</caption>
-<thead>
-<tr class="header">
-<th align="right">Sepal.Length</th>
-<th align="right">Sepal.Width</th>
-<th align="right">Petal.Length</th>
-<th align="right">Petal.Width</th>
-<th align="left">Species</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="right">5.1</td>
-<td align="right">3.5</td>
-<td align="right">1.4</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">4.9</td>
-<td align="right">3.0</td>
-<td align="right">1.4</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">4.7</td>
-<td align="right">3.2</td>
-<td align="right">1.3</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">4.6</td>
-<td align="right">3.1</td>
-<td align="right">1.5</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">5.0</td>
-<td align="right">3.6</td>
-<td align="right">1.4</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">5.4</td>
-<td align="right">3.9</td>
-<td align="right">1.7</td>
-<td align="right">0.4</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">4.6</td>
-<td align="right">3.4</td>
-<td align="right">1.4</td>
-<td align="right">0.3</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">5.0</td>
-<td align="right">3.4</td>
-<td align="right">1.5</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">4.4</td>
-<td align="right">2.9</td>
-<td align="right">1.4</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">4.9</td>
-<td align="right">3.1</td>
-<td align="right">1.5</td>
-<td align="right">0.1</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">5.4</td>
-<td align="right">3.7</td>
-<td align="right">1.5</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">4.8</td>
-<td align="right">3.4</td>
-<td align="right">1.6</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">4.8</td>
-<td align="right">3.0</td>
-<td align="right">1.4</td>
-<td align="right">0.1</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">4.3</td>
-<td align="right">3.0</td>
-<td align="right">1.1</td>
-<td align="right">0.1</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">5.8</td>
-<td align="right">4.0</td>
-<td align="right">1.2</td>
-<td align="right">0.2</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">5.7</td>
-<td align="right">4.4</td>
-<td align="right">1.5</td>
-<td align="right">0.4</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">5.4</td>
-<td align="right">3.9</td>
-<td align="right">1.3</td>
-<td align="right">0.4</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">5.1</td>
-<td align="right">3.5</td>
-<td align="right">1.4</td>
-<td align="right">0.3</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="odd">
-<td align="right">5.7</td>
-<td align="right">3.8</td>
-<td align="right">1.7</td>
-<td align="right">0.3</td>
-<td align="left">setosa</td>
-</tr>
-<tr class="even">
-<td align="right">5.1</td>
-<td align="right">3.8</td>
-<td align="right">1.5</td>
-<td align="right">0.3</td>
-<td align="left">setosa</td>
-</tr>
-</tbody>
-</table>
-<p>You can write citations, too. For example, we are using the <strong>bookdown</strong> package <span class="citation">(<a href="#ref-R-bookdown">Xie 2026</a>)</span> in this sample book, which was built on top of R Markdown and <strong>knitr</strong> <span class="citation">(<a href="#ref-xie2015">Xie 2015</a>)</span>.</p>
+<div id="analisis-de-las-variables-independientes-características" class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Analisis de las variables independientes (características)<a href="intro.html#analisis-de-las-variables-independientes-caracter%C3%ADsticas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="intro.html#cb18-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="intro.html#cb18-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.numeric), <span class="sc">-</span>median_house_value) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="intro.html#cb18-3" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb18-4"><a href="intro.html#cb18-4" tabindex="-1"></a>    <span class="at">cols=</span><span class="fu">everything</span>(),</span>
+<span id="cb18-5"><a href="intro.html#cb18-5" tabindex="-1"></a>    <span class="at">names_to=</span> <span class="st">&#39;variable&#39;</span>,</span>
+<span id="cb18-6"><a href="intro.html#cb18-6" tabindex="-1"></a>    <span class="at">values_to=</span> <span class="st">&#39;valor&#39;</span></span>
+<span id="cb18-7"><a href="intro.html#cb18-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb18-8"><a href="intro.html#cb18-8" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
+<span id="cb18-9"><a href="intro.html#cb18-9" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(valor),</span>
+<span id="cb18-10"><a href="intro.html#cb18-10" tabindex="-1"></a>                 <span class="at">media=</span> <span class="fu">mean</span>(valor),</span>
+<span id="cb18-11"><a href="intro.html#cb18-11" tabindex="-1"></a>                 <span class="at">sd =</span> <span class="fu">sd</span>(valor),</span>
+<span id="cb18-12"><a href="intro.html#cb18-12" tabindex="-1"></a>                 <span class="at">mediana =</span> <span class="fu">median</span>(valor),</span>
+<span id="cb18-13"><a href="intro.html#cb18-13" tabindex="-1"></a>                 <span class="at">RIC =</span> <span class="fu">IQR</span>(valor),</span>
+<span id="cb18-14"><a href="intro.html#cb18-14" tabindex="-1"></a>                 <span class="at">Q1 =</span> <span class="fu">quantile</span>(valor, <span class="fl">0.25</span>),</span>
+<span id="cb18-15"><a href="intro.html#cb18-15" tabindex="-1"></a>                 <span class="at">Q3 =</span> <span class="fu">quantile</span>(valor, <span class="fl">0.75</span>),</span>
+<span id="cb18-16"><a href="intro.html#cb18-16" tabindex="-1"></a>                 <span class="at">minimo =</span> <span class="fu">min</span>(valor),</span>
+<span id="cb18-17"><a href="intro.html#cb18-17" tabindex="-1"></a>                 <span class="at">maximo =</span> <span class="fu">max</span>(valor),</span>
+<span id="cb18-18"><a href="intro.html#cb18-18" tabindex="-1"></a>                 <span class="at">asimetria =</span> <span class="fu">skewness</span>(valor),</span>
+<span id="cb18-19"><a href="intro.html#cb18-19" tabindex="-1"></a>                 <span class="at">curtosis =</span> <span class="fu">kurtosis</span>(valor))</span></code></pre></div>
+<pre><code>## # A tibble: 8 × 12
+##   variable      n   media     sd mediana    RIC      Q1      Q3   minimo  maximo
+##   &lt;chr&gt;     &lt;int&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;
+## 1 househol… 20640  500.   3.82e2  409    3.25e2  280     605       1      6082  
+## 2 housing_… 20640   28.6  1.26e1   29    1.9 e1   18      37       1        52  
+## 3 latitude  20640   35.6  2.14e0   34.3  3.78e0   33.9    37.7    32.5      42.0
+## 4 longitude 20640 -120.   2.00e0 -118.   3.79e0 -122.   -118.   -124.     -114. 
+## 5 median_i… 20640    3.87 1.90e0    3.53 2.18e0    2.56    4.74    0.500    15.0
+## 6 populati… 20640 1425.   1.13e3 1166    9.38e2  787    1725       3     35682  
+## 7 total_be… 20640  538.   4.19e2  438    3.46e2  297     643.      1      6445  
+## 8 total_ro… 20640 2636.   2.18e3 2127    1.70e3 1448.   3148       2     39320  
+## # ℹ 2 more variables: asimetria &lt;dbl&gt;, curtosis &lt;dbl&gt;</code></pre>
+<p>La s siguientes variables fueron analizadas a partir de 20.640 observaciones correspondientes a diferentes sectores censales del estado de California.</p>
+<p><strong>households: </strong> En promedio, las viviendas están conformadas por 499.5 hogares (DE = 382.3). Además, La mediana fue de 409 hogares, lo que indica que el 50 % de las observaciones registra 409 hogares o menos, con un rango intercuartílico (RIC) de 325 hogares. El número de hogares varía entre 1 y 6082, lo que evidencia una amplia variabilidad entre las observaciones. El coeficiente de asimetría fue de 3.41, indicando una asimetría positiva fuerte, lo que sugiere que la mayoría de las viviendas presenta un número relativamente bajo de hogares, mientras que unas pocas concentran valores muy elevados.</p>
+<p><strong>house_median_age: </strong> En la muestra se observo que las casas tienen en promedio aproximadamente 28,6 años (DS = 12,5). Además el 50% de las casas tienen como maximo 29 años (RIC = 19, valor que se aproxima mucho a la media lo que puede indicar que la simetria en los datos es casi perfecta .Por otro lado se observa que las casas mantienen un rango de edad de entre 1 a 52 años. Por último gracias a que el valor de asimetria (0,06) es positiva leve puede considerarse una distribución casi simétricamente perfecta.</p>
+<p><strong>Latitude: </strong> En promedio las casas observadas se encuentran a una latitud de 35.6° (DS = 2.1). En adición el 50% de las casas estan ubicadas en una latitud menor o igual a 34.2° (RIC = 3.7) .También, las casas estan ubicadas como mínimo a una latitud de 32.5° y como máximo a una latitud aproximada de 42°, evidenciando que existe una gran variabilidad entre latitudes. El coeficiente de asimetría fue de 0.46, lo que indica una asimetría positiva leve. Aunque la distribución presenta una ligera inclinación hacia la derecha, puede considerarse aproximadamente simétrica.</p>
+<p><strong>Longitude: </strong> En promedio las casas se encuentran a una longitud de -119.5° (DS = 2). Además el 50% de las casas estan ubicadas en una longitud menor o igual a -118.4° (RIC = 3.8) .Las viviendas estan ubicadas a una longitud aproximada de -114.3° como máximo y mínimo a una longitud de -121.8° y , mostrando una variabilidad considerable entre longitudes. El coeficiente de asimetría fue de -0.3, lo que indica una asimetría negativa leve. Puede considerarse aproximadamente simétrica aunque la distribución presente una ligera inclinación hacia la izquiera.</p>
+<p><strong>median_income: </strong> En promedio, el ingreso mediano de los hogares es de 3.87 (DE = 1.90). Además, el 50 % de las observaciones presenta un ingreso mediano de 3.53 o menos, con un rango intercuartílico de 2.18. Los valores varían entre 0.50 y 15.00. El coeficiente de asimetría fue de 1.65, indicando una asimetría positiva fuerte, lo que sugiere que la mayoría de los hogares presenta ingresos medianos relativamente bajos, mientras que una menor proporción registra ingresos considerablemente superiores.</p>
+<p><strong>population: </strong> En promedio, la población es de 1425.5 habitantes (DE = 1132.5). La mediana fue de 1166 habitantes, con un rango intercuartílico de 938 habitantes. La población observada varía entre 3 y 35 682 habitantes. El coeficiente de asimetría fue de 4.94, indicando una asimetría positiva muy marcada, debido a que unas pocas observaciones presentan poblaciones considerablemente mayores que la mayoría.</p>
+<p><strong>total_bedrooms: </strong> En promedio, las viviendas cuentan con 537.9 dormitorioss (DE = 419.3). La mediana fue de 438 dormitorios, RIC(346.3), lo que indica que el 50% de observaciones registra 438 dormitorioss o menos. El número de dormitorios varía entre 1 y 6445. El coeficiente de asimetría fue de 3.48, indicando una asimetría positiva fuerte, ya que la mayoría de las viviendas presenta un número relativamente bajo de dormitorios, mientras que unas pocas registran cantidades muy elevadas.</p>
+<p><strong>total_rooms: </strong> En promedio, las viviendas cuentan con 2635.8 habitaciones (DE = 2181.6). La mediana fue de 2127 habitaciones, con un rango intercuartílico de 1700.3 habitaciones. El número total de habitaciones varía entre 2 y 39 320. El coeficiente de asimetría fue de 4.15, indicando una asimetría positiva fuerte, lo que evidencia que la mayoría de las viviendas posee un número moderado de habitaciones, mientras que unas pocas presentan valores excepcionalmente altos.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="intro.html#cb20-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="intro.html#cb20-2" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>households))<span class="sc">+</span></span>
+<span id="cb20-3"><a href="intro.html#cb20-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-4"><a href="intro.html#cb20-4" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-5"><a href="intro.html#cb20-5" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-6"><a href="intro.html#cb20-6" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-7"><a href="intro.html#cb20-7" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p1</span>
+<span id="cb20-8"><a href="intro.html#cb20-8" tabindex="-1"></a></span>
+<span id="cb20-9"><a href="intro.html#cb20-9" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-10"><a href="intro.html#cb20-10" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> housing_median_age))<span class="sc">+</span></span>
+<span id="cb20-11"><a href="intro.html#cb20-11" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb20-12"><a href="intro.html#cb20-12" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-13"><a href="intro.html#cb20-13" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-14"><a href="intro.html#cb20-14" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-15"><a href="intro.html#cb20-15" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p2</span>
+<span id="cb20-16"><a href="intro.html#cb20-16" tabindex="-1"></a></span>
+<span id="cb20-17"><a href="intro.html#cb20-17" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-18"><a href="intro.html#cb20-18" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>latitude))<span class="sc">+</span></span>
+<span id="cb20-19"><a href="intro.html#cb20-19" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb20-20"><a href="intro.html#cb20-20" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-21"><a href="intro.html#cb20-21" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-22"><a href="intro.html#cb20-22" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-23"><a href="intro.html#cb20-23" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p3</span>
+<span id="cb20-24"><a href="intro.html#cb20-24" tabindex="-1"></a></span>
+<span id="cb20-25"><a href="intro.html#cb20-25" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-26"><a href="intro.html#cb20-26" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>longitude))<span class="sc">+</span></span>
+<span id="cb20-27"><a href="intro.html#cb20-27" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-28"><a href="intro.html#cb20-28" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-29"><a href="intro.html#cb20-29" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-30"><a href="intro.html#cb20-30" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-31"><a href="intro.html#cb20-31" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p4</span>
+<span id="cb20-32"><a href="intro.html#cb20-32" tabindex="-1"></a></span>
+<span id="cb20-33"><a href="intro.html#cb20-33" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-34"><a href="intro.html#cb20-34" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>median_income))<span class="sc">+</span></span>
+<span id="cb20-35"><a href="intro.html#cb20-35" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-36"><a href="intro.html#cb20-36" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-37"><a href="intro.html#cb20-37" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-38"><a href="intro.html#cb20-38" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-39"><a href="intro.html#cb20-39" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p5</span>
+<span id="cb20-40"><a href="intro.html#cb20-40" tabindex="-1"></a></span>
+<span id="cb20-41"><a href="intro.html#cb20-41" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-42"><a href="intro.html#cb20-42" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> population))<span class="sc">+</span></span>
+<span id="cb20-43"><a href="intro.html#cb20-43" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb20-44"><a href="intro.html#cb20-44" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-45"><a href="intro.html#cb20-45" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-46"><a href="intro.html#cb20-46" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-47"><a href="intro.html#cb20-47" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p6</span>
+<span id="cb20-48"><a href="intro.html#cb20-48" tabindex="-1"></a></span>
+<span id="cb20-49"><a href="intro.html#cb20-49" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-50"><a href="intro.html#cb20-50" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_bedrooms))<span class="sc">+</span></span>
+<span id="cb20-51"><a href="intro.html#cb20-51" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb20-52"><a href="intro.html#cb20-52" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-53"><a href="intro.html#cb20-53" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-54"><a href="intro.html#cb20-54" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-55"><a href="intro.html#cb20-55" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p7</span>
+<span id="cb20-56"><a href="intro.html#cb20-56" tabindex="-1"></a></span>
+<span id="cb20-57"><a href="intro.html#cb20-57" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb20-58"><a href="intro.html#cb20-58" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>total_rooms))<span class="sc">+</span></span>
+<span id="cb20-59"><a href="intro.html#cb20-59" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb20-60"><a href="intro.html#cb20-60" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-61"><a href="intro.html#cb20-61" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb20-62"><a href="intro.html#cb20-62" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb20-63"><a href="intro.html#cb20-63" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p8</span>
+<span id="cb20-64"><a href="intro.html#cb20-64" tabindex="-1"></a></span>
+<span id="cb20-65"><a href="intro.html#cb20-65" tabindex="-1"></a></span>
+<span id="cb20-66"><a href="intro.html#cb20-66" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4 <span class="sc">+</span> p5<span class="sc">+</span>p6<span class="sc">+</span>p7<span class="sc">+</span>p8</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/grafindep-1.png" alt="" width="672" /></p>
+<p>Ahora veamos la variable ocean_proximity</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="intro.html#cb21-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="intro.html#cb21-2" tabindex="-1"></a>  <span class="fu">count</span>(ocean_proximity, <span class="at">name =</span> <span class="st">&quot;n&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a href="intro.html#cb21-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Porcentaje =</span> <span class="fu">round</span>((n <span class="sc">/</span> <span class="fu">sum</span>(n))<span class="sc">*</span><span class="dv">100</span>,<span class="dv">2</span>),</span>
+<span id="cb21-4"><a href="intro.html#cb21-4" tabindex="-1"></a>        <span class="at">Variable =</span> <span class="st">&#39;ocean proximity&#39;</span>,</span>
+<span id="cb21-5"><a href="intro.html#cb21-5" tabindex="-1"></a>        <span class="at">Categoria =</span> <span class="fu">as.character</span>(ocean_proximity)) <span class="sc">%&gt;%</span> </span>
+<span id="cb21-6"><a href="intro.html#cb21-6" tabindex="-1"></a><span class="fu">select</span>(Variable,Categoria,n,Porcentaje) <span class="ot">-&gt;</span> tabla_ocean</span>
+<span id="cb21-7"><a href="intro.html#cb21-7" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="intro.html#cb21-8" tabindex="-1"></a>tabla_ocean</span></code></pre></div>
+<pre><code>##          Variable  Categoria    n Porcentaje
+## 1 ocean proximity  &lt;1H OCEAN 9136      44.26
+## 2 ocean proximity     INLAND 6551      31.74
+## 3 ocean proximity     ISLAND    5       0.02
+## 4 ocean proximity   NEAR BAY 2290      11.09
+## 5 ocean proximity NEAR OCEAN 2658      12.88</code></pre>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="intro.html#cb23-1" tabindex="-1"></a>tabla_ocean_b <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="intro.html#cb23-2" tabindex="-1"></a>  <span class="fu">count</span>(ocean_proximity, <span class="at">name =</span> <span class="st">&quot;n&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a href="intro.html#cb23-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Porcentaje =</span> <span class="fu">round</span>((n <span class="sc">/</span> <span class="fu">sum</span>(n))<span class="sc">*</span><span class="dv">100</span>,<span class="dv">1</span>),</span>
+<span id="cb23-4"><a href="intro.html#cb23-4" tabindex="-1"></a>         <span class="at">Etiqueta =</span> <span class="fu">paste0</span>(n,<span class="st">&quot; (&quot;</span>,Porcentaje,<span class="st">&quot;%&quot;</span>))</span>
+<span id="cb23-5"><a href="intro.html#cb23-5" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="intro.html#cb23-6" tabindex="-1"></a>tabla_ocean_b <span class="sc">%&gt;%</span></span>
+<span id="cb23-7"><a href="intro.html#cb23-7" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span> ocean_proximity, <span class="at">y=</span>n))<span class="sc">+</span></span>
+<span id="cb23-8"><a href="intro.html#cb23-8" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill=</span> <span class="st">&quot;#9b5e4f&quot;</span>, <span class="at">width=</span><span class="fl">0.6</span>)<span class="sc">+</span></span>
+<span id="cb23-9"><a href="intro.html#cb23-9" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span> Etiqueta), <span class="at">vjust=</span><span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size=</span><span class="fl">4.5</span>)<span class="sc">+</span></span>
+<span id="cb23-10"><a href="intro.html#cb23-10" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span><span class="st">&#39;Distrobución de la variable ocean proximity&#39;</span>)<span class="sc">+</span></span>
+<span id="cb23-11"><a href="intro.html#cb23-11" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="fl">0.15</span>)))<span class="sc">+</span></span>
+<span id="cb23-12"><a href="intro.html#cb23-12" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-1-1.png" alt="" width="672" /></p>
+</div>
+<div id="analisis-exploratorio-bivariado" class="section level2 hasAnchor" number="2.3">
+<h2><span class="header-section-number">2.3</span> Analisis exploratorio bivariado<a href="intro.html#analisis-exploratorio-bivariado" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A continuación, analizaremos la relación entre la variable objetivo median_house_value y las variables numéricas independientes, con el fin de identificar posibles patrones, tendencias y asociaciones que puedan ser útiles para la construcción de modelos.</p>
+<ul>
+<li>Compararemos la variable objetivo <code>median_house_value</code> con el ingreso medio, con el fin de determinar si existe alguna relación o tendencia.</li>
+</ul>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="intro.html#cb24-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="intro.html#cb24-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>median_income,<span class="at">y=</span>median_house_value))<span class="sc">+</span></span>
+<span id="cb24-3"><a href="intro.html#cb24-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&#39;darkblue&#39;</span>)<span class="sc">+</span></span>
+<span id="cb24-4"><a href="intro.html#cb24-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y=</span><span class="st">&#39;Valor medio de las viviendas&#39;</span>,</span>
+<span id="cb24-5"><a href="intro.html#cb24-5" tabindex="-1"></a>       <span class="at">x=</span><span class="st">&#39;Ingreso medio&#39;</span>)<span class="sc">+</span></span>
+<span id="cb24-6"><a href="intro.html#cb24-6" tabindex="-1"></a>  <span class="fu">theme_bw</span>()<span class="sc">+</span></span>
+<span id="cb24-7"><a href="intro.html#cb24-7" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&#39;Dispersión entre el ingreso medio y el valor medio de la vivienda&#39;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvsingreso-1.png" alt="" width="672" /></p>
+<p><strong>Valor medio de ingreso vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación positiva entre median_income y median_house_value, evidenciando que el valor de las viviendas tiende a aumentar a medida que crece el ingreso medio de la zona. La mayoría de las observaciones se concentra en ingresos entre 2 y 6 y valores inferiores a 400 000 USD, aunque la dispersión aumenta para ingresos más altos.</p>
+<p>También se observa una acumulación de datos alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura en la variable objetivo. En general, la relación es aproximadamente lineal y fuerte, por lo que median_income se considera un predictor importante del valor de las viviendas.</p>
+<ul>
+<li>Ahora comparemos el valor medio de la vivienda <strong>según</strong> la aproximidad al oceano.</li>
+</ul>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="intro.html#cb25-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span> </span>
+<span id="cb25-2"><a href="intro.html#cb25-2" tabindex="-1"></a>  <span class="fu">group_by</span>(ocean_proximity) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="intro.html#cb25-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(median_house_value),</span>
+<span id="cb25-4"><a href="intro.html#cb25-4" tabindex="-1"></a>                 <span class="at">media=</span> <span class="fu">mean</span>(median_house_value),</span>
+<span id="cb25-5"><a href="intro.html#cb25-5" tabindex="-1"></a>                 <span class="at">sd =</span> <span class="fu">sd</span>(median_house_value),</span>
+<span id="cb25-6"><a href="intro.html#cb25-6" tabindex="-1"></a>                 <span class="at">mediana =</span> <span class="fu">median</span>(median_house_value),</span>
+<span id="cb25-7"><a href="intro.html#cb25-7" tabindex="-1"></a>                 <span class="at">RIC =</span> <span class="fu">IQR</span>(median_house_value),</span>
+<span id="cb25-8"><a href="intro.html#cb25-8" tabindex="-1"></a>                 <span class="at">Q1 =</span> <span class="fu">quantile</span>(median_house_value, <span class="fl">0.25</span>),</span>
+<span id="cb25-9"><a href="intro.html#cb25-9" tabindex="-1"></a>                 <span class="at">Q3 =</span> <span class="fu">quantile</span>(median_house_value, <span class="fl">0.75</span>),</span>
+<span id="cb25-10"><a href="intro.html#cb25-10" tabindex="-1"></a>                 <span class="at">minimo =</span> <span class="fu">min</span>(median_house_value),</span>
+<span id="cb25-11"><a href="intro.html#cb25-11" tabindex="-1"></a>                 <span class="at">maximo =</span> <span class="fu">max</span>(median_house_value),</span>
+<span id="cb25-12"><a href="intro.html#cb25-12" tabindex="-1"></a>                 <span class="at">asimetria =</span> <span class="fu">skewness</span>(median_house_value),</span>
+<span id="cb25-13"><a href="intro.html#cb25-13" tabindex="-1"></a>                 <span class="at">curtosis =</span> <span class="fu">kurtosis</span>(median_house_value))</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 12
+##   ocean_proximity     n  media     sd mediana    RIC     Q1     Q3 minimo maximo
+##   &lt;fct&gt;           &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+## 1 &lt;1H OCEAN        9136 2.40e5 1.06e5  214850 125000 164100 289100  17500 500001
+## 2 INLAND           6551 1.25e5 7.00e4  108500  71450  77500 148950  14999 500001
+## 3 ISLAND              5 3.80e5 8.06e4  414700 150000 300000 450000 287500 450000
+## 4 NEAR BAY         2290 2.59e5 1.23e5  233800 183200 162500 345700  22500 500001
+## 5 NEAR OCEAN       2658 2.49e5 1.22e5  229450 172750 150000 322750  22500 500001
+## # ℹ 2 more variables: asimetria &lt;dbl&gt;, curtosis &lt;dbl&gt;</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="intro.html#cb27-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="intro.html#cb27-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ocean_proximity, <span class="at">y=</span> median_house_value))<span class="sc">+</span></span>
+<span id="cb27-3"><a href="intro.html#cb27-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb27-4"><a href="intro.html#cb27-4" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/biboxplot-1.png" alt="" width="672" /></p>
+<p><strong>Proximidad al oceano vs valor medio de las casas: </strong>La variable ocean_proximity clasifica los sectores censales según su cercanía al océano. La categoría &lt;1H OCEAN concentra la mayor proporción de observaciones (44.3%), seguida de INLAND (31.7%), mientras que ISLAND representa una fracción mínima del conjunto de datos, por lo que sus resultados deben interpretarse con cautela.</p>
+<p>En cuanto al valor de las viviendas, las categorías cercanas al océano (NEAR BAY, NEAR OCEAN y &lt;1H OCEAN) presentan los mayores promedios, mientras que INLAND registra los valores más bajos. Además, las zonas próximas a la costa muestran una mayor variabilidad en los precios. En conjunto, estos resultados sugieren que la proximidad al océano está asociada con el valor de las viviendas, por lo que esta variable podría ser un predictor relevante en los modelos de regresión.</p>
+<ul>
+<li>Se comparará la variable <code>median_house_value</code> con la variable numérica <code>housing_median_age</code> para explorar el comportamiento conjunto de ambas variables e identificar posibles patrones de asociación..</li>
+</ul>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="intro.html#cb28-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="intro.html#cb28-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>housing_median_age,<span class="at">y=</span>median_house_value))<span class="sc">+</span></span>
+<span id="cb28-3"><a href="intro.html#cb28-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&#39;#cab43a&#39;</span>)<span class="sc">+</span></span>
+<span id="cb28-4"><a href="intro.html#cb28-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y=</span><span class="st">&#39;Valor medio de las viviendas&#39;</span>,</span>
+<span id="cb28-5"><a href="intro.html#cb28-5" tabindex="-1"></a>       <span class="at">x=</span><span class="st">&#39;Edad media&#39;</span>)<span class="sc">+</span></span>
+<span id="cb28-6"><a href="intro.html#cb28-6" tabindex="-1"></a>  <span class="fu">theme_bw</span>()<span class="sc">+</span></span>
+<span id="cb28-7"><a href="intro.html#cb28-7" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&#39;Dispersión entre la edad media y el valor medio de la vivienda&#39;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvsedad-1.png" alt="" width="672" /></p>
+<p><strong>Edad media de las casas vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación positiva moderada entre la edad media de las viviendas (housing_median_age) y el valor medio de las viviendas (median_house_value). En términos generales, las viviendas con una mayor antigüedad tienden a presentar valores medios más altos, aunque la relación no es completamente lineal debido a la considerable dispersión de los datos. La mayoría de las observaciones se concentra en edades comprendidas entre 15 y 40 años y valores inferiores a 400 000 USD, mientras que en edades más elevadas se observa una mayor presencia de viviendas con valores altos. Asimismo, se aprecia una acumulación de observaciones alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura o límite máximo en la variable objetivo. En conjunto, housing_median_age presenta una asociación más evidente con el valor de las viviendas que variables como el número de habitaciones, dormitorios, población o hogares; sin embargo, por sí sola no explica completamente el comportamiento del precio y debe analizarse en combinación con otros factores, especialmente el ingreso medio y la ubicación geográfica.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>longitude</code>, con el fin de evaluar si existe una asociación entre la ubicación geográfica y el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="intro.html#cb29-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb29-2"><a href="intro.html#cb29-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>longitude, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb29-3"><a href="intro.html#cb29-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;darkred&quot;</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="intro.html#cb29-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Longitud&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a href="intro.html#cb29-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb29-6"><a href="intro.html#cb29-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre longitud y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvslongitud-1.png" alt="" width="672" /></p>
+<p><strong>Longitud vs valor medio de las casas: </strong> El diagrama de dispersión muestra la relación entre la longitud y el valor medio de las viviendas. En general, no se observa una relación lineal clara entre ambas variables, ya que el valor de las viviendas presenta una amplia dispersión a lo largo de los diferentes valores de longitud. No obstante, se identifican concentraciones de viviendas con valores más altos en determinadas longitudes, especialmente entre -122.5 y -121.5 y entre -118.5 y -117.5, lo que sugiere que existen regiones geográficas donde las propiedades alcanzan precios más elevados. Asimismo, se aprecia una acumulación de observaciones alrededor de los 500 000 USD, lo que indica un posible efecto de censura o límite superior en la variable objetivo. En conjunto, la longitud parece influir en el valor de las viviendas al reflejar diferencias entre regiones, aunque su relación no es lineal y probablemente está condicionada por otros factores, como la cercanía a ciudades importantes, la costa o zonas de mayor desarrollo económico, por lo que por sí sola no constituye un predictor fuerte del valor de las viviendas.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>latitude</code>, con el fin de evaluar si existe una asociación entre la ubicación geográfica y el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="intro.html#cb30-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="intro.html#cb30-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>latitude, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="intro.html#cb30-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;darkgreen&quot;</span>) <span class="sc">+</span></span>
+<span id="cb30-4"><a href="intro.html#cb30-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Latitud&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb30-5"><a href="intro.html#cb30-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb30-6"><a href="intro.html#cb30-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre latitud y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvslatitud-1.png" alt="" width="672" /></p>
+<p><strong>Latitud vs valor medio de las casas: </strong> El diagrama de dispersión muestra la relación entre la latitud y el valor medio de las viviendas. En general, no se observa una relación lineal clara entre ambas variables, ya que los valores de las viviendas presentan una alta dispersión a lo largo de las diferentes latitudes. Sin embargo, se identifican concentraciones de viviendas con valores más elevados en ciertos rangos de latitud, especialmente alrededor de 33–34° y 37–38°, lo que sugiere que existen zonas geográficas donde las propiedades tienden a ser más costosas. Asimismo, se aprecia una acumulación de observaciones en torno a los 500 000 USD, lo que indica un posible efecto de censura o límite superior en la variable objetivo. En conjunto, la latitud parece influir en el valor de las viviendas, aunque su efecto no es lineal y probablemente depende de otros factores, como la proximidad a centros urbanos o a la costa, por lo que por sí sola no constituye un predictor tan fuerte como otras variables.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>total_rooms</code>, con el fin de evaluar si el número total de habitaciones está asociado con el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="intro.html#cb31-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a href="intro.html#cb31-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>total_rooms, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb31-3"><a href="intro.html#cb31-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;orange&quot;</span>) <span class="sc">+</span></span>
+<span id="cb31-4"><a href="intro.html#cb31-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Total de habitaciones&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb31-5"><a href="intro.html#cb31-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb31-6"><a href="intro.html#cb31-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre habitaciones y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvstotalhab-1.png" alt="" width="672" /></p>
+<p><strong>Número de habitaciones vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación positiva, pero débil, entre el total de habitaciones (total_rooms) y el valor medio de las viviendas (median_house_value). En general, a medida que aumenta el número de habitaciones, el valor de las viviendas puede incrementarse, aunque la relación no es clara debido a la alta dispersión de los datos. La mayoría de las observaciones se concentra en viviendas con menos de 10 000 habitaciones y valores inferiores a 400 000 USD, mientras que para cantidades mayores de habitaciones la variabilidad del valor de las viviendas es aún más amplia. Además, se observa una acumulación de datos alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura o límite máximo en la variable objetivo. En conjunto, la relación no es lineal ni fuerte, por lo que total_rooms por sí sola no se considera un predictor determinante del valor de las viviendas y probablemente deba analizarse en combinación con otras variables, como el ingreso medio o el número de hogares.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>total_bedrooms</code>, con el fin de evaluar si el número total de dormitorios presenta una asociación con el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="intro.html#cb32-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="intro.html#cb32-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>total_bedrooms, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb32-3"><a href="intro.html#cb32-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;brown&quot;</span>) <span class="sc">+</span></span>
+<span id="cb32-4"><a href="intro.html#cb32-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Total de dormitorios&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb32-5"><a href="intro.html#cb32-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb32-6"><a href="intro.html#cb32-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre dormitorios y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvstotaldor-1.png" alt="" width="672" /></p>
+<p><strong>Número de dormitorios vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación positiva, pero débil, entre el total de dormitorios (total_bedrooms) y el valor medio de las viviendas (median_house_value). En términos generales, un mayor número de dormitorios no implica necesariamente un incremento significativo en el valor de las viviendas, ya que los datos presentan una alta dispersión. La mayoría de las observaciones se concentra en viviendas con menos de 2 000 dormitorios y valores inferiores a 400 000 USD, mientras que para cantidades más elevadas de dormitorios la variabilidad del precio sigue siendo considerable. Además, se observa una acumulación de datos alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura o límite máximo en la variable objetivo. En conjunto, la relación no es lineal ni fuerte, por lo que total_bedrooms por sí sola no constituye un predictor importante del valor de las viviendas y resulta más útil analizarla en combinación con otras variables, como el ingreso medio o la cantidad de hogares.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>population</code>, con el fin de evaluar si el tamaño de la población de la zona está asociado con el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="intro.html#cb33-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="intro.html#cb33-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>population, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb33-3"><a href="intro.html#cb33-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb33-4"><a href="intro.html#cb33-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Población&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb33-5"><a href="intro.html#cb33-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb33-6"><a href="intro.html#cb33-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre población y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvspoblacion-1.png" alt="" width="672" /></p>
+<p><strong>Población vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación muy débil entre la población (population) y el valor medio de las viviendas (median_house_value). No se observa una tendencia clara que indique que un aumento en la población esté asociado con un incremento o disminución del valor de las viviendas, ya que los datos presentan una amplia dispersión en prácticamente todo el rango de valores. La mayoría de las observaciones se concentra en poblaciones inferiores a 5 000 habitantes y valores de viviendas por debajo de 400 000 USD, aunque existen algunos valores atípicos con poblaciones considerablemente mayores. Asimismo, se aprecia una acumulación de observaciones alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura o límite máximo en la variable objetivo. En general, la ausencia de un patrón definido indica que population no es un predictor relevante del valor de las viviendas por sí sola, por lo que su capacidad explicativa es limitada y debe complementarse con otras variables del conjunto de datos.</p>
+<ul>
+<li>Se analizará la relación entre la variable objetivo <code>median_house_value</code> y la variable numérica <code>households</code>, con el fin de evaluar si el número de hogares de la zona presenta una asociación con el valor medio de las viviendas.</li>
+</ul>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="intro.html#cb34-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb34-2"><a href="intro.html#cb34-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>households, <span class="at">y=</span>median_house_value)) <span class="sc">+</span></span>
+<span id="cb34-3"><a href="intro.html#cb34-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.4</span>, <span class="at">color=</span><span class="st">&quot;darkcyan&quot;</span>) <span class="sc">+</span></span>
+<span id="cb34-4"><a href="intro.html#cb34-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Número de hogares&quot;</span>, <span class="at">y=</span><span class="st">&quot;Valor medio de las viviendas&quot;</span>) <span class="sc">+</span></span>
+<span id="cb34-5"><a href="intro.html#cb34-5" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb34-6"><a href="intro.html#cb34-6" tabindex="-1"></a>  <span class="fu">facet_grid</span>(.<span class="sc">~</span><span class="st">&quot;Dispersión entre hogares y valor medio&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/valorvshogares-1.png" alt="" width="672" /></p>
+<p><strong>Hogares vs valor medio de las casas: </strong>El diagrama de dispersión muestra una relación positiva, pero débil, entre el número de hogares (households) y el valor medio de las viviendas (median_house_value). En términos generales, un mayor número de hogares no se traduce necesariamente en un aumento del valor de las viviendas, ya que los datos presentan una elevada dispersión y no siguen un patrón lineal definido. La mayoría de las observaciones se concentra en zonas con menos de 2 000 hogares y valores inferiores a 400 000 USD, aunque existen algunos valores atípicos con un número de hogares considerablemente mayor. Además, se observa una acumulación de datos alrededor de los 500 000 USD, lo que sugiere un posible efecto de censura o límite máximo en la variable objetivo. En conjunto, la relación entre households y el valor medio de las viviendas es débil, por lo que esta variable, de manera individual, no constituye un predictor importante del precio de las viviendas y resulta más útil analizarla junto con otras variables, como el ingreso medio o la ubicación geográfica.</p>
+</div>
+<div id="paquete-ggally" class="section level2 hasAnchor" number="2.4">
+<h2><span class="header-section-number">2.4</span> Paquete GGally<a href="intro.html#paquete-ggally" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="intro.html#cb35-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb35-2"><a href="intro.html#cb35-2" tabindex="-1"></a>  <span class="fu">ggpairs</span>()</span></code></pre></div>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
+<p><img src="bookdown-demo_files/figure-html/ggally-1.png" alt="" width="672" /></p>
 
-</div>
-<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div id="refs" class="references csl-bib-body hanging-indent">
-<div id="ref-xie2015" class="csl-entry">
-Xie, Yihui. 2015. <em>Dynamic Documents with <span>R</span> and Knitr</em>. 2nd ed. Chapman; Hall/CRC. <a href="http://yihui.name/knitr/">http://yihui.name/knitr/</a>.
-</div>
-<div id="ref-R-bookdown" class="csl-entry">
-Xie, Yihui. 2026. <em>Bookdown: Authoring Books and Technical Documents with r Markdown</em>. <a href="https://github.com/rstudio/bookdown">https://github.com/rstudio/bookdown</a>.
 </div>
 </div>
             </section>
