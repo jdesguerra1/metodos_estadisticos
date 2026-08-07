@@ -9,7 +9,9 @@ library(GGally)
 ```
 
 ```{r data}
-data <- read.csv("C:/Users/santi/Downloads/bookdown-demo-main/bookdown-demo-main/data/housing.csv")
+
+data <- read.csv("data/housing.csv")
+
 ```
 
 Muestrame las 5 primeras filas
