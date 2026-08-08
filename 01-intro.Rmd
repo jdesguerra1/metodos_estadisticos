@@ -245,7 +245,7 @@ df %>%
   theme_bw() -> p8
 
 
-p1 + p2 + p3 + p4 + p5+p6+p7+p8
+p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8
 
   
 ```
@@ -429,8 +429,63 @@ df %>%
   ggpairs()
 ```
 
+## Correlación en variables
+
+Para reducir la correlación entre las variables y evitar posibles problemas en el modelo, se aplicará la técnica de Feature Engineering. A partir de las variables existentes se crearán nuevas variables derivadas, principalmente mediante proporciones o relaciones entre ellas, con el objetivo de conservar información relevante y obtener predictores más representativos. Posteriormente, se analizará nuevamente la correlación entre las variables para evaluar el efecto de estas transformaciones y seleccionar las variables más adecuadas para la construcción del modelo.
+
+```{r Nuevas variables}
+
+df$rooms_per_household <- df$total_rooms / df$households
+
+df$bedrooms_per_room <- df$total_bedrooms / df$total_rooms
+
+df$population_per_household <- df$population / df$households
+
+df$bedrooms_per_person <- df$total_bedrooms / df$population
+
+cor(df[, c("median_house_value",
+                "rooms_per_household",
+                "bedrooms_per_room",
+                "population_per_household")],
+    use = "complete.obs")
 
 
+```
 
+Comprobamos la correlacion de las variables
+
+```{r Graficas sin correlacion}
+ggpairs(df[, c("median_house_value",
+               "total_bedrooms",
+               "population",
+               "rooms_per_household",
+               "bedrooms_per_room",
+               "population_per_household",
+               "bedrooms_per_person")])
+```
+
+### EDA de las nuevas variables
+
+```{r varindep2}
+df %>%
+  select(where(is.numeric), -median_house_value) %>%
+  pivot_longer(
+    cols=everything(),
+    names_to= 'variable',
+    values_to= 'valor'
+  ) %>%
+  group_by(variable) %>%
+  summarise(n = length(valor),
+                 media= mean(valor),
+                 sd = sd(valor),
+                 mediana = median(valor),
+                 RIC = IQR(valor),
+                 Q1 = quantile(valor, 0.25),
+                 Q3 = quantile(valor, 0.75),
+                 minimo = min(valor),
+                 maximo = max(valor),
+                 asimetria = skewness(valor),
+                 curtosis = kurtosis(valor))
+```
 
 

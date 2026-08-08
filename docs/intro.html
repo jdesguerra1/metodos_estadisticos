@@ -148,6 +148,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.2" data-path="intro.html"><a href="intro.html#analisis-de-las-variables-independientes-caracter%C3%ADsticas"><i class="fa fa-check"></i><b>2.2</b> Analisis de las variables independientes (características)</a></li>
 <li class="chapter" data-level="2.3" data-path="intro.html"><a href="intro.html#analisis-exploratorio-bivariado"><i class="fa fa-check"></i><b>2.3</b> Analisis exploratorio bivariado</a></li>
 <li class="chapter" data-level="2.4" data-path="intro.html"><a href="intro.html#paquete-ggally"><i class="fa fa-check"></i><b>2.4</b> Paquete GGally</a></li>
+<li class="chapter" data-level="2.5" data-path="intro.html"><a href="intro.html#correlaci%C3%B3n-en-variables"><i class="fa fa-check"></i><b>2.5</b> Correlación en variables</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="intro.html"><a href="intro.html#eda-de-las-nuevas-variables"><i class="fa fa-check"></i><b>2.5.1</b> EDA de las nuevas variables</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="literature.html"><a href="literature.html"><i class="fa fa-check"></i><b>3</b> Literature</a></li>
 <li class="chapter" data-level="4" data-path="methods.html"><a href="methods.html"><i class="fa fa-check"></i><b>4</b> Methods</a>
@@ -431,7 +435,7 @@ En la grafico se puede observar que la mayor concentración de viviendas obscila
 <span id="cb20-103"><a href="intro.html#cb20-103" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p8</span>
 <span id="cb20-104"><a href="intro.html#cb20-104" tabindex="-1"></a></span>
 <span id="cb20-105"><a href="intro.html#cb20-105" tabindex="-1"></a></span>
-<span id="cb20-106"><a href="intro.html#cb20-106" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4 <span class="sc">+</span> p5<span class="sc">+</span>p6<span class="sc">+</span>p7<span class="sc">+</span>p8</span></code></pre></div>
+<span id="cb20-106"><a href="intro.html#cb20-106" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4 <span class="sc">+</span> p5 <span class="sc">+</span> p6 <span class="sc">+</span> p7 <span class="sc">+</span> p8</span></code></pre></div>
 <p><img src="bookdown-demo_files/figure-html/grafindep-1.png" alt="" width="672" /></p>
 <p>Ahora veamos la variable ocean_proximity</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="intro.html#cb21-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
@@ -603,7 +607,81 @@ En la grafico se puede observar que la mayor concentración de viviendas obscila
 ## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
 ## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 <p><img src="bookdown-demo_files/figure-html/ggally-1.png" alt="" width="672" /></p>
+</div>
+<div id="correlación-en-variables" class="section level2 hasAnchor" number="2.5">
+<h2><span class="header-section-number">2.5</span> Correlación en variables<a href="intro.html#correlaci%C3%B3n-en-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Para reducir la correlación entre las variables y evitar posibles problemas en el modelo, se aplicará la técnica de Feature Engineering. A partir de las variables existentes se crearán nuevas variables derivadas, principalmente mediante proporciones o relaciones entre ellas, con el objetivo de conservar información relevante y obtener predictores más representativos. Posteriormente, se analizará nuevamente la correlación entre las variables para evaluar el efecto de estas transformaciones y seleccionar las variables más adecuadas para la construcción del modelo.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="intro.html#cb37-1" tabindex="-1"></a>df<span class="sc">$</span>rooms_per_household <span class="ot">&lt;-</span> df<span class="sc">$</span>total_rooms <span class="sc">/</span> df<span class="sc">$</span>households</span>
+<span id="cb37-2"><a href="intro.html#cb37-2" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="intro.html#cb37-3" tabindex="-1"></a>df<span class="sc">$</span>bedrooms_per_room <span class="ot">&lt;-</span> df<span class="sc">$</span>total_bedrooms <span class="sc">/</span> df<span class="sc">$</span>total_rooms</span>
+<span id="cb37-4"><a href="intro.html#cb37-4" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="intro.html#cb37-5" tabindex="-1"></a>df<span class="sc">$</span>population_per_household <span class="ot">&lt;-</span> df<span class="sc">$</span>population <span class="sc">/</span> df<span class="sc">$</span>households</span>
+<span id="cb37-6"><a href="intro.html#cb37-6" tabindex="-1"></a></span>
+<span id="cb37-7"><a href="intro.html#cb37-7" tabindex="-1"></a>df<span class="sc">$</span>bedrooms_per_person <span class="ot">&lt;-</span> df<span class="sc">$</span>total_bedrooms <span class="sc">/</span> df<span class="sc">$</span>population</span>
+<span id="cb37-8"><a href="intro.html#cb37-8" tabindex="-1"></a></span>
+<span id="cb37-9"><a href="intro.html#cb37-9" tabindex="-1"></a><span class="fu">cor</span>(df[, <span class="fu">c</span>(<span class="st">&quot;median_house_value&quot;</span>,</span>
+<span id="cb37-10"><a href="intro.html#cb37-10" tabindex="-1"></a>                <span class="st">&quot;rooms_per_household&quot;</span>,</span>
+<span id="cb37-11"><a href="intro.html#cb37-11" tabindex="-1"></a>                <span class="st">&quot;bedrooms_per_room&quot;</span>,</span>
+<span id="cb37-12"><a href="intro.html#cb37-12" tabindex="-1"></a>                <span class="st">&quot;population_per_household&quot;</span>)],</span>
+<span id="cb37-13"><a href="intro.html#cb37-13" tabindex="-1"></a>    <span class="at">use =</span> <span class="st">&quot;complete.obs&quot;</span>)</span></code></pre></div>
+<pre><code>##                          median_house_value rooms_per_household
+## median_house_value               1.00000000         0.151948290
+## rooms_per_household              0.15194829         1.000000000
+## bedrooms_per_room               -0.22004912        -0.347500884
+## population_per_household        -0.02373741        -0.004852295
+##                          bedrooms_per_room population_per_household
+## median_house_value            -0.220049117             -0.023737413
+## rooms_per_household           -0.347500884             -0.004852295
+## bedrooms_per_room              1.000000000              0.002372923
+## population_per_household       0.002372923              1.000000000</code></pre>
+<p>Comprobamos la correlacion de las variables</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="intro.html#cb39-1" tabindex="-1"></a><span class="fu">ggpairs</span>(df[, <span class="fu">c</span>(<span class="st">&quot;median_house_value&quot;</span>,</span>
+<span id="cb39-2"><a href="intro.html#cb39-2" tabindex="-1"></a>               <span class="st">&quot;total_bedrooms&quot;</span>,</span>
+<span id="cb39-3"><a href="intro.html#cb39-3" tabindex="-1"></a>               <span class="st">&quot;population&quot;</span>,</span>
+<span id="cb39-4"><a href="intro.html#cb39-4" tabindex="-1"></a>               <span class="st">&quot;rooms_per_household&quot;</span>,</span>
+<span id="cb39-5"><a href="intro.html#cb39-5" tabindex="-1"></a>               <span class="st">&quot;bedrooms_per_room&quot;</span>,</span>
+<span id="cb39-6"><a href="intro.html#cb39-6" tabindex="-1"></a>               <span class="st">&quot;population_per_household&quot;</span>,</span>
+<span id="cb39-7"><a href="intro.html#cb39-7" tabindex="-1"></a>               <span class="st">&quot;bedrooms_per_person&quot;</span>)])</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/Graficas%20sin%20correlacion-1.png" alt="" width="672" /></p>
+<div id="eda-de-las-nuevas-variables" class="section level3 hasAnchor" number="2.5.1">
+<h3><span class="header-section-number">2.5.1</span> EDA de las nuevas variables<a href="intro.html#eda-de-las-nuevas-variables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="intro.html#cb40-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a href="intro.html#cb40-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.numeric), <span class="sc">-</span>median_house_value) <span class="sc">%&gt;%</span></span>
+<span id="cb40-3"><a href="intro.html#cb40-3" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb40-4"><a href="intro.html#cb40-4" tabindex="-1"></a>    <span class="at">cols=</span><span class="fu">everything</span>(),</span>
+<span id="cb40-5"><a href="intro.html#cb40-5" tabindex="-1"></a>    <span class="at">names_to=</span> <span class="st">&#39;variable&#39;</span>,</span>
+<span id="cb40-6"><a href="intro.html#cb40-6" tabindex="-1"></a>    <span class="at">values_to=</span> <span class="st">&#39;valor&#39;</span></span>
+<span id="cb40-7"><a href="intro.html#cb40-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb40-8"><a href="intro.html#cb40-8" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
+<span id="cb40-9"><a href="intro.html#cb40-9" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(valor),</span>
+<span id="cb40-10"><a href="intro.html#cb40-10" tabindex="-1"></a>                 <span class="at">media=</span> <span class="fu">mean</span>(valor),</span>
+<span id="cb40-11"><a href="intro.html#cb40-11" tabindex="-1"></a>                 <span class="at">sd =</span> <span class="fu">sd</span>(valor),</span>
+<span id="cb40-12"><a href="intro.html#cb40-12" tabindex="-1"></a>                 <span class="at">mediana =</span> <span class="fu">median</span>(valor),</span>
+<span id="cb40-13"><a href="intro.html#cb40-13" tabindex="-1"></a>                 <span class="at">RIC =</span> <span class="fu">IQR</span>(valor),</span>
+<span id="cb40-14"><a href="intro.html#cb40-14" tabindex="-1"></a>                 <span class="at">Q1 =</span> <span class="fu">quantile</span>(valor, <span class="fl">0.25</span>),</span>
+<span id="cb40-15"><a href="intro.html#cb40-15" tabindex="-1"></a>                 <span class="at">Q3 =</span> <span class="fu">quantile</span>(valor, <span class="fl">0.75</span>),</span>
+<span id="cb40-16"><a href="intro.html#cb40-16" tabindex="-1"></a>                 <span class="at">minimo =</span> <span class="fu">min</span>(valor),</span>
+<span id="cb40-17"><a href="intro.html#cb40-17" tabindex="-1"></a>                 <span class="at">maximo =</span> <span class="fu">max</span>(valor),</span>
+<span id="cb40-18"><a href="intro.html#cb40-18" tabindex="-1"></a>                 <span class="at">asimetria =</span> <span class="fu">skewness</span>(valor),</span>
+<span id="cb40-19"><a href="intro.html#cb40-19" tabindex="-1"></a>                 <span class="at">curtosis =</span> <span class="fu">kurtosis</span>(valor))</span></code></pre></div>
+<pre><code>## # A tibble: 12 × 12
+##    variable       n    media      sd  mediana     RIC       Q1       Q3   minimo
+##    &lt;chr&gt;      &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+##  1 bedrooms_… 20640    0.406 2.66e-1    0.372 1.29e-1    0.316    0.444  6.70e-4
+##  2 bedrooms_… 20640    0.214 6.98e-2    0.203 6.49e-2    0.175    0.240  4.59e-2
+##  3 households 20640  500.    3.82e+2  409     3.25e+2  280      605      1   e+0
+##  4 housing_m… 20640   28.6   1.26e+1   29     1.9 e+1   18       37      1   e+0
+##  5 latitude   20640   35.6   2.14e+0   34.3   3.78e+0   33.9     37.7    3.25e+1
+##  6 longitude  20640 -120.    2.00e+0 -118.    3.79e+0 -122.    -118.    -1.24e+2
+##  7 median_in… 20640    3.87  1.90e+0    3.53  2.18e+0    2.56     4.74   5.00e-1
+##  8 population 20640 1425.    1.13e+3 1166     9.38e+2  787     1725      3   e+0
+##  9 populatio… 20640    3.07  1.04e+1    2.82  8.53e-1    2.43     3.28   6.92e-1
+## 10 rooms_per… 20640    5.43  2.47e+0    5.23  1.61e+0    4.44     6.05   8.46e-1
+## 11 total_bed… 20640  538.    4.19e+2  438     3.46e+2  297      643.     1   e+0
+## 12 total_roo… 20640 2636.    2.18e+3 2127     1.70e+3 1448.    3148      2   e+0
+## # ℹ 3 more variables: maximo &lt;dbl&gt;, asimetria &lt;dbl&gt;, curtosis &lt;dbl&gt;</code></pre>
 
+</div>
 </div>
 </div>
             </section>

@@ -13,3 +13,5 @@ analisis-exploratorio-de-median_house_valuetarget
 analisis-de-las-variables-independientes-características
 analisis-exploratorio-bivariado
 paquete-ggally
+correlación-en-variables
+eda-de-las-nuevas-variables
