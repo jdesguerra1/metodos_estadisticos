@@ -451,17 +451,6 @@ cor(df[, c("median_house_value",
 
 
 ```
-Normalizamos las nuevas variables
-
-```{r}
-df <- df %>%
-  mutate(
-    bedrooms_per_person_robust = (bedrooms_per_person - median(bedrooms_per_person)) / IQR(bedrooms_per_person),
-    bedrooms_per_room_robust = (bedrooms_per_room - median(bedrooms_per_room)) / IQR(bedrooms_per_room),
-    population_per_household_robust = (population_per_household - median(population_per_household)) / IQR(population_per_household),
-    rooms_per_household_robust = (rooms_per_household - median(rooms_per_household)) / IQR(rooms_per_household)
-  )
-```
 
 
 Comprobamos la correlacion de las variables
@@ -470,10 +459,10 @@ Comprobamos la correlacion de las variables
 ggpairs(df[, c("median_house_value",
                "total_bedrooms",
                "population",
-               "rooms_per_household_robust",
-               "bedrooms_per_room_robust",
-               "population_per_household_robust",
-               "bedrooms_per_person_robust")])
+               "rooms_per_household",
+               "bedrooms_per_room",
+               "population_per_household",
+               "bedrooms_per_person")])
 ```
 
 ### EDA de las nuevas variables
@@ -502,7 +491,7 @@ df %>%
 
 ```{r Graficas}
 df %>%
-    ggplot(aes(y= "", x=bedrooms_per_person_robust))+
+    ggplot(aes(y= "", x=bedrooms_per_person))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
   labs(
@@ -515,7 +504,7 @@ df %>%
   theme_bw() -> p1
 
 df %>%
-    ggplot(aes(y= "", x= bedrooms_per_room_robust))+
+    ggplot(aes(y= "", x= bedrooms_per_room))+
   geom_boxplot(fill = "#565294",color = "blue",
                outlier.color = 'black')+
   labs(
@@ -528,7 +517,7 @@ df %>%
   theme_bw() -> p2
 
 df %>%
-    ggplot(aes(y= "", x=population_per_household_robust))+
+    ggplot(aes(y= "", x=population_per_household))+
   geom_boxplot(fill = "#cab43a",color = "orange",
                outlier.color = 'black')+
   labs(
@@ -541,7 +530,7 @@ df %>%
   theme_bw() -> p3
 
 df %>%
-    ggplot(aes(y= "", x=rooms_per_household_robust))+
+    ggplot(aes(y= "", x=rooms_per_household))+
   geom_boxplot(fill = "#9b5e4f",color = "darkred",
                outlier.color = 'black')+
   labs(
