@@ -23,7 +23,7 @@
 <meta name="author" content="Jesus Esguerra, Santiago Gomez" />
 
 
-<meta name="date" content="2026-08-07" />
+<meta name="date" content="2026-08-17" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -680,6 +680,84 @@ En la grafico se puede observar que la mayor concentración de viviendas obscila
 ## 11 total_bed… 20640  538.    4.19e+2  438     3.46e+2  297      643.     1   e+0
 ## 12 total_roo… 20640 2636.    2.18e+3 2127     1.70e+3 1448.    3148      2   e+0
 ## # ℹ 3 more variables: maximo &lt;dbl&gt;, asimetria &lt;dbl&gt;, curtosis &lt;dbl&gt;</code></pre>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="intro.html#cb42-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="intro.html#cb42-2" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>bedrooms_per_person))<span class="sc">+</span></span>
+<span id="cb42-3"><a href="intro.html#cb42-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb42-4"><a href="intro.html#cb42-4" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-5"><a href="intro.html#cb42-5" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-6"><a href="intro.html#cb42-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Dormitorios por personas&quot;</span>,</span>
+<span id="cb42-7"><a href="intro.html#cb42-7" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb42-8"><a href="intro.html#cb42-8" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Personas&quot;</span></span>
+<span id="cb42-9"><a href="intro.html#cb42-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-10"><a href="intro.html#cb42-10" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb42-11"><a href="intro.html#cb42-11" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-12"><a href="intro.html#cb42-12" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p1</span>
+<span id="cb42-13"><a href="intro.html#cb42-13" tabindex="-1"></a></span>
+<span id="cb42-14"><a href="intro.html#cb42-14" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb42-15"><a href="intro.html#cb42-15" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span> bedrooms_per_room))<span class="sc">+</span></span>
+<span id="cb42-16"><a href="intro.html#cb42-16" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#565294&quot;</span>,<span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb42-17"><a href="intro.html#cb42-17" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-18"><a href="intro.html#cb42-18" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-19"><a href="intro.html#cb42-19" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Dormitorios por habitaciones&quot;</span>,</span>
+<span id="cb42-20"><a href="intro.html#cb42-20" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb42-21"><a href="intro.html#cb42-21" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Habitaciones&quot;</span></span>
+<span id="cb42-22"><a href="intro.html#cb42-22" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-23"><a href="intro.html#cb42-23" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb42-24"><a href="intro.html#cb42-24" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-25"><a href="intro.html#cb42-25" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p2</span>
+<span id="cb42-26"><a href="intro.html#cb42-26" tabindex="-1"></a></span>
+<span id="cb42-27"><a href="intro.html#cb42-27" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb42-28"><a href="intro.html#cb42-28" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>population_per_household))<span class="sc">+</span></span>
+<span id="cb42-29"><a href="intro.html#cb42-29" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#cab43a&quot;</span>,<span class="at">color =</span> <span class="st">&quot;orange&quot;</span>,</span>
+<span id="cb42-30"><a href="intro.html#cb42-30" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-31"><a href="intro.html#cb42-31" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-32"><a href="intro.html#cb42-32" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Personas por hogares&quot;</span>,</span>
+<span id="cb42-33"><a href="intro.html#cb42-33" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb42-34"><a href="intro.html#cb42-34" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Personas&quot;</span></span>
+<span id="cb42-35"><a href="intro.html#cb42-35" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-36"><a href="intro.html#cb42-36" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb42-37"><a href="intro.html#cb42-37" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-38"><a href="intro.html#cb42-38" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p3</span>
+<span id="cb42-39"><a href="intro.html#cb42-39" tabindex="-1"></a></span>
+<span id="cb42-40"><a href="intro.html#cb42-40" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb42-41"><a href="intro.html#cb42-41" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span> <span class="st">&quot;&quot;</span>, <span class="at">x=</span>rooms_per_household))<span class="sc">+</span></span>
+<span id="cb42-42"><a href="intro.html#cb42-42" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;#9b5e4f&quot;</span>,<span class="at">color =</span> <span class="st">&quot;darkred&quot;</span>,</span>
+<span id="cb42-43"><a href="intro.html#cb42-43" tabindex="-1"></a>               <span class="at">outlier.color =</span> <span class="st">&#39;black&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-44"><a href="intro.html#cb42-44" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-45"><a href="intro.html#cb42-45" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Habitaciones por hogares&quot;</span>,</span>
+<span id="cb42-46"><a href="intro.html#cb42-46" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb42-47"><a href="intro.html#cb42-47" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Habitaciones&quot;</span></span>
+<span id="cb42-48"><a href="intro.html#cb42-48" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-49"><a href="intro.html#cb42-49" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun=</span> mean, <span class="at">geom=</span><span class="st">&#39;point&#39;</span>, <span class="at">shape=</span><span class="dv">20</span>,</span>
+<span id="cb42-50"><a href="intro.html#cb42-50" tabindex="-1"></a>               <span class="at">size=</span><span class="dv">3</span>, <span class="at">color=</span><span class="st">&#39;beige&#39;</span>)<span class="sc">+</span></span>
+<span id="cb42-51"><a href="intro.html#cb42-51" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="ot">-&gt;</span> p4</span>
+<span id="cb42-52"><a href="intro.html#cb42-52" tabindex="-1"></a></span>
+<span id="cb42-53"><a href="intro.html#cb42-53" tabindex="-1"></a>p1 <span class="sc">+</span> p2 <span class="sc">+</span> p3 <span class="sc">+</span> p4</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/Graficas-1.png" alt="" width="672" />
+<strong>Dormitorios por persona: </strong>La gráfica muestra la distribución del número de dormitorios por persona, evidenciando que la mayoría de las observaciones se concentra en valores muy bajos, aproximadamente entre 0 y 1 persona por vivienda. Se observa una gran concentración de datos alrededor de 0,4 personas, mientras que aparecen algunos valores atípicos que alcanzan aproximadamente 15 personas. La presencia de estos valores extremos indica que existen algunas viviendas con una cantidad de personas considerablemente mayor que la mayoría de las observaciones.</p>
+<p>En general, la distribución presenta una fuerte asimetría hacia la derecha, ya que la mayor parte de los datos se encuentra cerca de valores bajos y unos pocos casos se extienden hacia valores mucho más altos. Por lo tanto, la variable presenta varios valores atípicos, que podrían corresponder a viviendas con una densidad de personas inusualmente elevada.</p>
+<p><strong>Dormitorios por habitaciones: </strong>El diagrama muestra la distribución de la cantidad de dormitorios por habitación. La mayoría de las observaciones se concentra en valores bajos, aproximadamente entre 0 y 0,5 dormitorios por habitación, lo que indica que, en general, las viviendas presentan una proporción relativamente baja de dormitorios respecto al total de habitaciones.</p>
+<p>También se observa una fuerte concentración de los datos alrededor de valores cercanos a 0,2–0,3, mientras que aparecen algunos valores atípicos que se extienden hasta aproximadamente 3,5 dormitorios por habitación. Estos valores extremos podrían corresponder a registros inusuales o posibles anomalías en los datos.</p>
+<p>En general, la distribución presenta una marcada asimetría hacia la derecha, debido a la presencia de pocos valores muy altos. Por lo tanto, la mayoría de las viviendas mantiene una proporción relativamente estable de dormitorios por habitación, aunque existen algunos casos extremos que conviene revisar antes de realizar análisis posteriores.</p>
+<p><strong>Personas por hogares: </strong>El diagrama muestra la distribución de la cantidad de personas por hogar. La mayoría de las observaciones se concentra en valores muy bajos, principalmente entre 0 y 10 personas por hogar, lo que indica que la mayoría de los hogares presenta un tamaño relativamente pequeño.</p>
+<p>También se observa una fuerte concentración de los datos cerca de los valores iniciales, mientras que aparecen varios valores atípicos que se extienden hasta aproximadamente 1 200 personas por hogar. Estos valores extremos son muy poco frecuentes y podrían representar errores, registros anómalos o características particulares de algunas observaciones.</p>
+<p>En general, la distribución presenta una marcada asimetría hacia la derecha, debido a la presencia de estos valores extremos. Por lo tanto, la cantidad de personas por hogar se concentra en valores bajos, pero existen algunos casos atípicos que pueden afectar significativamente los análisis estadísticos posteriores.</p>
+<p><strong>Habitaciones por hogares: </strong>El diagrama muestra la distribución de la cantidad de habitaciones por hogar. La mayoría de las observaciones se concentra en valores bajos, aproximadamente entre 2 y 10 habitaciones por hogar, lo que indica que la mayoría de los hogares presenta un número relativamente reducido de habitaciones.</p>
+<p>También se observa una gran cantidad de valores atípicos que se extienden hasta aproximadamente 60 habitaciones, además de algunos casos extremos que superan las 130 habitaciones. Estos valores son poco frecuentes y podrían corresponder a viviendas excepcionalmente grandes o a posibles anomalías en los datos.</p>
+<p>En general, la distribución presenta una marcada asimetría hacia la derecha, debido a la presencia de estos valores extremos. Por lo tanto, la mayoría de los hogares tiene pocas habitaciones, mientras que un pequeño número de observaciones presenta cantidades considerablemente mayores, lo que podría influir en medidas como la media y debe tenerse en cuenta en análisis posteriores.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="intro.html#cb43-1" tabindex="-1"></a>df[<span class="fu">order</span>(df<span class="sc">$</span>population_per_household, <span class="at">decreasing =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb43-2"><a href="intro.html#cb43-2" tabindex="-1"></a>   <span class="fu">c</span>(<span class="st">&quot;population&quot;</span>, <span class="st">&quot;households&quot;</span>, <span class="st">&quot;population_per_household&quot;</span>)][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, ]</span></code></pre></div>
+<pre><code>##       population households population_per_household
+## 19007       7460          6               1243.33333
+## 3365        4198          7                599.71429
+## 16670       6532         13                502.46154
+## 13035       6675         29                230.17241
+## 9173        8733        105                 83.17143
+## 12105       1275         20                 63.75000
+## 16421       1542         30                 51.40000
+## 8875        1154         28                 41.21429
+## 13367       2886         85                 33.95294
+## 5987        2688        126                 21.33333</code></pre>
 
 </div>
 </div>
